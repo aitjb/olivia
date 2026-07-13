@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --bg:#0e1116;
+    --card:#161b22;
+    --line:#232a34;
+    --muted:#8b98a9;
+    --text:#e8edf3;
+    --a:#5b8cff;      /* 品牌 A 主色 */
+    --a-soft:#1b2540;
+    --b:#ff8a5b;      /* 品牌 B 主色 */
+    --b-soft:#3a2418;
+    --good:#3fb98c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);}
+  .stage{
+    width:1200px;
+    padding:56px;
+    font-family:-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    color:var(--text);
+  }
+  .card{
+    background:linear-gradient(180deg,#161b22 0%,#12161d 100%);
+    border:1px solid var(--line);
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7);
+  }
+
+  /* ---- header ---- */
+  .head{
+    padding:40px 48px 32px;
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:flex-end;justify-content:space-between;
+  }
+  .eyebrow{color:var(--muted);font-size:15px;letter-spacing:.22em;font-weight:600;text-transform:uppercase}
+  .title{font-size:34px;font-weight:800;margin-top:10px;letter-spacing:.01em}
+  .badge{
+    font-size:13px;color:var(--muted);border:1px solid var(--line);
+    padding:8px 16px;border-radius:999px;font-weight:600;
+  }
+
+  /* ---- brand columns row ---- */
+  .brands{display:grid;grid-template-columns:280px 1fr 1fr;align-items:stretch}
+  .brands > div{padding:34px 32px}
+  .spec-head{display:flex;align-items:flex-end}
+  .spec-head span{color:var(--muted);font-size:15px;font-weight:700;letter-spacing:.04em}
+
+  .brand{position:relative;text-align:center}
+  .brand.a{background:linear-gradient(180deg,var(--a-soft),transparent 70%)}
+  .brand.b{background:linear-gradient(180deg,var(--b-soft),transparent 70%)}
+  .logo{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:900;color:#0e1116;
+  }
+  .brand.a .logo{background:var(--a)}
+  .brand.b .logo{background:var(--b)}
+  .brand h3{font-size:24px;font-weight:800}
+  .brand .tag{color:var(--muted);font-size:14px;margin-top:6px}
+  .pill{
+    display:inline-block;margin-top:14px;font-size:13px;font-weight:700;
+    padding:6px 14px;border-radius:999px;
+  }
+  .brand.a .pill{background:rgba(91,140,255,.16);color:#9db8ff}
+  .brand.b .pill{background:rgba(255,138,91,.16);color:#ffb694}
+
+  /* ---- spec rows ---- */
+  .row{display:grid;grid-template-columns:280px 1fr 1fr;border-top:1px solid var(--line)}
+  .row > div{padding:22px 32px;display:flex;align-items:center}
+  .row .label{color:var(--muted);font-size:16px;font-weight:600;gap:12px}
+  .row .label .ico{width:22px;text-align:center;font-size:18px;opacity:.9}
+  .row .val{font-size:17px;font-weight:600;line-height:1.4}
+  .row .val small{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:3px}
+  .col-a{background:rgba(91,140,255,.04)}
+  .col-b{background:rgba(255,138,91,.04)}
+  .win{
+    display:inline-flex;align-items:center;gap:6px;
+    color:var(--good);font-weight:700;font-size:14px;margin-left:10px;
+    background:rgba(63,185,140,.12);padding:3px 9px;border-radius:8px;
+  }
+
+  /* ---- footer ---- */
+  .foot{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border-top:1px solid var(--line);
+  }
+  .foot > div{background:var(--card);padding:28px 32px}
+  .foot h4{font-size:15px;font-weight:800;letter-spacing:.04em;margin-bottom:12px}
+  .foot.a h4{color:#9db8ff}
+  .foot li{list-style:none;color:var(--text);font-size:15px;margin:8px 0;padding-left:22px;position:relative;opacity:.92}
+  .foot li::before{content:"→";position:absolute;left:0;color:var(--muted)}
+  .verdict{
+    padding:26px 48px;border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:16px;color:var(--muted);font-size:15px;
+  }
+  .verdict b{color:var(--text)}
+  .brandline{color:#0e1116}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card">
+
+    <div class="head">
+      <div>
+        <div class="eyebrow">Brand Comparison</div>
+        <div class="title">品牌對比卡 · 產品功能</div>
+      </div>
+      <div class="badge">範例 / 測試用 · 2026</div>
+    </div>
+
+    <div class="brands">
+      <div class="spec-head"><span>功能面向</span></div>
+      <div class="brand a">
+        <div class="logo">A</div>
+        <h3>Aurora</h3>
+        <div class="tag">智慧生活・全能旗艦</div>
+        <div class="pill">功能最完整</div>
+      </div>
+      <div class="brand b">
+        <div class="logo">E</div>
+        <h3>Ember</h3>
+        <div class="tag">輕巧直覺・高性價比</div>
+        <div class="pill">上手最快</div>
+      </div>
+    </div>
+
+    <!-- rows -->
+    <div class="row">
+      <div class="label"><span class="ico">⚙️</span>核心功能</div>
+      <div class="val col-a">全模組整合<br><small>內建 40+ 功能模組,可深度客製</small></div>
+      <div class="val col-b">精選核心功能<br><small>聚焦 12 項高頻功能,介面乾淨</small></div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="ico">🔋</span>效能表現</div>
+      <div class="val col-a">旗艦級處理 <span class="win">✓ 領先</span><small>複雜任務更快、可同時多工</small></div>
+      <div class="val col-b">日常流暢<small>一般使用順手,重載時稍慢</small></div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="ico">🎛️</span>易用性</div>
+      <div class="val col-a">功能豐富但需學習<small>選項多,新手上手曲線較陡</small></div>
+      <div class="val col-b">開箱即用 <span class="win">✓ 領先</span><small>預設即好用,幾分鐘即上手</small></div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="ico">🔗</span>擴充與整合</div>
+      <div class="val col-a">開放生態 <span class="win">✓ 領先</span><small>支援 API、外掛與第三方串接</small></div>
+      <div class="val col-b">封閉但穩定<small>官方套件為主,整合選項較少</small></div>
+    </div>
+
+    <div class="row">
+      <div class="label"><span class="ico">💰</span>方案價格</div>
+      <div class="val col-a">NT$ 899 / 月<small>進階版含全部功能</small></div>
+      <div class="val col-b">NT$ 399 / 月 <span class="win">✓ 更划算</span><small>標準版滿足多數需求</small></div>
+    </div>
+
+    <div class="foot a">
+      <div class="foot a">
+        <h4 style="color:#9db8ff">Aurora — 適合誰</h4>
+        <ul>
+          <li>需要進階功能與深度客製的重度使用者</li>
+          <li>重視效能與跨系統整合的團隊</li>
+          <li>願意投入時間換取更高上限</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:#ffb694">Ember — 適合誰</h4>
+        <ul>
+          <li>想快速上手、不想被設定綁住的個人</li>
+          <li>預算有限但要好用的入門者</li>
+          <li>偏好簡潔、少即是多的體驗</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <span><b>一句話結論:</b>追求功能與擴充上限選 <b style="color:#9db8ff">Aurora</b>;想省錢又要即開即用選 <b style="color:#ffb694">Ember</b>。</span>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
